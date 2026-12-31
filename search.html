@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search</title><meta name="description" content="Compare fishing tackle prices across stores. Search">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.html">TACKLE <b>PRICE INDEX</b></a>
+<nav><a class="pill" href="deals.html">Deals</a><a class="pill" href="search.html">Search</a><a class="pill" href="coverage.html">Stores</a></nav></header>
+<main><h2>Search comparisons</h2><div class="search"><input id="q" placeholder="Type a product or brand…" autofocus></div>
+<div id="out" class="grid"></div><script>
+let IDX=[];fetch('index.json').then(r=>r.json()).then(d=>{IDX=d;run();});
+const q=document.getElementById('q');
+function run(){const t=(location.hash.slice(1)||q.value).toLowerCase();q.value=decodeURIComponent(location.hash.slice(1)||q.value);
+const hit=IDX.filter(p=>(p.title+' '+p.brand).toLowerCase().includes(t)).slice(0,60);
+document.getElementById('out').innerHTML=hit.map(p=>`<a class="card" href="item/${p.slug}.html"><span class="gap">${p.spread}% apart</span><strong>${p.title}</strong><span class="soft">${p.brand} · ${p.stores} stores · from $${(p.lo/100).toFixed(2)}</span></a>`).join('')||'<p class="soft">No match. Try a brand or model.</p>';}
+q.addEventListener('input',()=>{location.hash=encodeURIComponent(q.value);run();});
+window.addEventListener('hashchange',run);
+</script></main>
+<footer>Prices are collected from public store catalogs and refreshed on a schedule. Confirm price, stock, shipping and tax at the store before buying. Comparisons show the same product at two or more stores; per-unit prices normalize pack and spool size. Not affiliated with the stores listed.</footer>
+</body></html>
